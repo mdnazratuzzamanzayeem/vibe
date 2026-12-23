@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vibe-naz.ai.studio/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vibe-naz.ai.studio/og-image.jpg</image:loc>
+      <image:title>VIBE — Party Games &amp; Icebreaker Frequencies</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vibe-naz.ai.studio/bypass</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://vibe-naz.ai.studio/og-image.jpg</image:loc>
+      <image:title>BYPASS — Deep &amp; Chaotic Truths | VIBE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vibe-naz.ai.studio/do-or-drink</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://vibe-naz.ai.studio/og-image.jpg</image:loc>
+      <image:title>Do or Drink — Party Dares &amp; Forfeits | VIBE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vibe-naz.ai.studio/never-have-i-ever</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://vibe-naz.ai.studio/og-image.jpg</image:loc>
+      <image:title>Never Have I Ever — Party Confession Game | VIBE</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vibe-naz.ai.studio/would-you-rather</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://vibe-naz.ai.studio/og-image.jpg</image:loc>
+      <image:title>Would You Rather — Impossible Choices | VIBE</image:title>
+    </image:image>
+  </url>
+</urlset>

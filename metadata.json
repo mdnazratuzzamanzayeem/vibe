@@ -1,0 +1,12 @@
+{
+  "name": "VIBE",
+  "description": "A premium, minimalist, and ultra-responsive web hub for party games.",
+  "permissions": [],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ],
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

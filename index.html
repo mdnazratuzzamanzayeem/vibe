@@ -2,15 +2,24 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>VIBE | Select Your Frequency</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="site.webmanifest">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- SEO_HEAD_PLACEHOLDER -->
+    <meta name="theme-color" content="#fcfcfd" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="VIBE">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
         :root {
             /* Base Light Mode */
@@ -192,6 +201,20 @@
             -webkit-text-fill-color: transparent;
             user-select: none;
             cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         .header-controls {
@@ -282,6 +305,9 @@
         }
 
         .game-card {
+            display: block;
+            text-decoration: none;
+            color: inherit;
             background: linear-gradient(145deg, var(--glass-bg), transparent);
             backdrop-filter: blur(32px);
             -webkit-backdrop-filter: blur(32px);
@@ -720,67 +746,92 @@
             header { padding: 1.5rem; }
             .modal-content { padding: 2rem 1.5rem; }
         }
+
+        @media (max-width: 767px) {
+            #modal-consent > .modal-content {
+                height: auto;
+                overflow-y: auto;
+            }
+            #modal-consent #modal-consent-title {
+                font-size: 1.5rem;
+                margin-bottom: 0.85rem;
+            }
+            #modal-consent .modal-body {
+                font-size: 0.9rem;
+                line-height: 1.7;
+                margin-bottom: 2.1rem;
+            }
+            #modal-consent .modal-body p {
+                font-size: inherit;
+            }
+            #modal-consent #btn-consent-agree {
+                font-size: 0.965rem;
+                line-height: normal;
+                padding: 1.05rem 1.75rem;
+                margin: 0 auto;
+            }
+        }
     </style>
 </head>
 <body class="theme-menu">
 
     <!-- Fluid Background -->
-    <div class="background-container">
+    <div class="background-container" aria-hidden="true">
         <div class="blob blob-1"></div>
         <div class="blob blob-2"></div>
         <div class="blob blob-3"></div>
     </div>
 
     <!-- Interactive Particle Canvas -->
-    <canvas id="particle-canvas"></canvas>
+    <canvas id="particle-canvas" aria-hidden="true"></canvas>
 
     <!-- Header -->
-    <header>
-        <div class="brand" id="btn-logo" tabindex="0">VIBE</div>
-        <div class="header-controls">
+    <header role="banner">
+        <a href="/" class="brand" id="btn-logo" aria-label="VIBE Home">VIBE</a>
+        <nav class="header-controls" aria-label="Utility controls">
             <button class="btn-icon" id="btn-home" aria-label="Home" style="display: none;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
             </button>
             <button class="btn-icon" id="btn-custom" aria-label="Custom Prompts">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             </button>
             <button class="btn-icon" id="btn-about" aria-label="About">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
             </button>
-        </div>
+        </nav>
     </header>
 
     <!-- Main Content -->
-    <main>
+    <main id="main-content">
         <!-- Menu View -->
-        <div id="view-menu" class="view active">
+        <section id="view-menu" class="view active" aria-label="Select a party game frequency">
             <h1>VIBE</h1>
             <p class="subtitle">Select your frequency.</p>
             
-            <div class="game-grid">
-                <div class="game-card card-bypass" data-game="bypass" tabindex="0">
+            <nav class="game-grid" aria-label="Game frequencies">
+                <a href="/bypass" class="game-card card-bypass" data-game="bypass">
                     <h2>BYPASS</h2>
                     <p>Skip the small talk. Deep, revealing, and chaotic truths.</p>
-                </div>
-                <div class="game-card card-dare" data-game="dare" tabindex="0">
+                </a>
+                <a href="/do-or-drink" class="game-card card-dare" data-game="dare">
                     <h2>Do or Drink</h2>
                     <p>Brutal dares and chaotic actions. Drink responsibly.</p>
-                </div>
-                <div class="game-card card-never" data-game="never" tabindex="0">
+                </a>
+                <a href="/never-have-i-ever" class="game-card card-never" data-game="never">
                     <h2>Never Have I Ever</h2>
                     <p>Expose your past. The ultimate confession game.</p>
-                </div>
-                <div class="game-card card-rather" data-game="rather" tabindex="0">
+                </a>
+                <a href="/would-you-rather" class="game-card card-rather" data-game="rather">
                     <h2>Would You Rather</h2>
                     <p>Impossible dilemmas and mind-bending choices.</p>
-                </div>
-            </div>
-        </div>
+                </a>
+            </nav>
+        </section>
 
         <!-- Game View -->
-        <div id="view-game" class="view">
+        <section id="view-game" class="view" aria-label="Active game card">
             <div class="card-scene">
-                <div class="play-card-inner" id="play-card" tabindex="0">
+                <div class="play-card-inner" id="play-card" tabindex="0" role="button" aria-label="Flip or advance game card">
                     <!-- Face Down (Card Back) -->
                     <div class="play-card play-card-back">
                         <div class="card-logo-bg">VIBE</div>
@@ -788,35 +839,36 @@
                     </div>
                     <!-- Face Up (Card Front) -->
                     <div class="play-card play-card-front">
-                        <div class="game-header" id="game-title-display">Game Title</div>
+                        <h2 class="game-header" id="game-title-display">Game Title</h2>
                         <div class="question-text" id="question-display">Loading...</div>
                         <div class="safety-disclaimer" id="safety-text">Drink responsibly. Know your limits. Stop if anyone feels unwell.</div>
                     </div>
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- End View -->
-        <div id="view-end" class="view">
+        <section id="view-end" class="view" aria-label="Deck completed">
             <div class="play-card">
                 <h1>Deck Exhausted</h1>
                 <p class="subtitle">You have played every unique card in this deck.</p>
                 <button class="btn" id="btn-restart">Play Again</button>
                 <button class="btn btn-secondary" id="btn-end-home">Back to Menu</button>
             </div>
-        </div>
+        </section>
     </main>
 
     <!-- Custom Prompts Modal -->
-    <div class="modal-overlay" id="modal-custom">
+    <div class="modal-overlay" id="modal-custom" role="dialog" aria-modal="true" aria-labelledby="modal-custom-title">
         <div class="modal-content">
             <button class="close-modal" id="btn-close-custom" aria-label="Close">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
-            <h2 class="modal-title">Custom Prompts</h2>
+            <h2 class="modal-title" id="modal-custom-title">Custom Prompts</h2>
             <div class="modal-body" style="margin-bottom: 0; display: flex; flex-direction: column; flex: 1; overflow: hidden;">
                 <p style="margin-bottom: 1.5rem;">Add your own rules, inside jokes, or chaotic dares to the deck.</p>
                 <div class="custom-prompt-container">
+                    <label for="custom-prompt-input" class="sr-only">Custom prompt text</label>
                     <textarea id="custom-prompt-input" placeholder="Add a custom rule or inside joke..."></textarea>
                     <button class="btn btn-secondary" id="btn-add-prompt">Add to Deck</button>
                 </div>
@@ -826,9 +878,9 @@
     </div>
 
     <!-- Age Verification & Consent Modal -->
-    <div class="modal-overlay" id="modal-consent">
+    <div class="modal-overlay" id="modal-consent" role="dialog" aria-modal="true" aria-labelledby="modal-consent-title">
         <div class="modal-content">
-            <h2 class="modal-title">Age Verification & Consent</h2>
+            <h2 class="modal-title" id="modal-consent-title">Age Verification & Consent</h2>
             <div class="modal-body">
                 <p>By entering VIBE, you confirm that you are of legal age in your jurisdiction.</p>
                 <br>
@@ -839,12 +891,12 @@
     </div>
 
     <!-- About Modal -->
-    <div class="modal-overlay" id="modal-about">
+    <div class="modal-overlay" id="modal-about" role="dialog" aria-modal="true" aria-labelledby="modal-about-title">
         <div class="modal-content">
             <button class="close-modal" id="btn-close-modal" aria-label="Close">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
-            <h2 class="modal-title">About VIBE</h2>
+            <h2 class="modal-title" id="modal-about-title">About VIBE</h2>
             <div class="modal-body">
                 <p>VIBE is a premium hub for party games designed to cut through superficial conversations and bring chaotic energy.</p>
                 <br>
@@ -871,6 +923,28 @@
         const spacing = 35; 
         const interactionRadius = 180; 
 
+        const darkSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        let isDarkScheme = darkSchemeQuery.matches;
+        let prefersReducedMotion = reducedMotionQuery.matches;
+        let rafId = null;
+        let resizeTimer = null;
+
+        darkSchemeQuery.addEventListener('change', (e) => {
+            isDarkScheme = e.matches;
+            if (prefersReducedMotion) drawCanvasFrame();
+        });
+        reducedMotionQuery.addEventListener('change', (e) => {
+            prefersReducedMotion = e.matches;
+            if (prefersReducedMotion && rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+                drawCanvasFrame();
+            } else if (!prefersReducedMotion && !document.hidden && !rafId) {
+                animateCanvas();
+            }
+        });
+
         function initCanvas() {
             width = canvas.width = window.innerWidth;
             height = canvas.height = window.innerHeight;
@@ -880,54 +954,84 @@
                     dots.push({ ox: x, oy: y, x: x, y: y, vx: 0, vy: 0 });
                 }
             }
+            if (prefersReducedMotion) drawCanvasFrame();
         }
 
-        window.addEventListener('resize', initCanvas);
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(initCanvas, 120);
+        });
         const updateMouse = (x, y) => { mouse.x = x; mouse.y = y; };
-        window.addEventListener('mousemove', (e) => updateMouse(e.clientX, e.clientY));
+        window.addEventListener('mousemove', (e) => updateMouse(e.clientX, e.clientY), {passive: true});
         window.addEventListener('touchmove', (e) => updateMouse(e.touches[0].clientX, e.touches[0].clientY), {passive: true});
         window.addEventListener('mouseout', () => updateMouse(-1000, -1000));
 
-        function animateCanvas() {
+        function drawCanvasFrame() {
             ctx.clearRect(0, 0, width, height);
-            const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            const baseColor = isDark ? '255, 255, 255' : '0, 0, 0';
+            const baseColor = isDarkScheme ? '255, 255, 255' : '0, 0, 0';
 
-            dots.forEach(dot => {
-                const dx = mouse.x - dot.ox;
-                const dy = mouse.y - dot.oy;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-
-                let targetX = dot.ox;
-                let targetY = dot.oy;
+            for (let i = 0; i < dots.length; i++) {
+                const dot = dots[i];
                 let force = 0;
 
-                if (dist < interactionRadius) {
-                    force = (interactionRadius - dist) / interactionRadius;
-                    targetX = dot.ox + (dx * force * 0.25);
-                    targetY = dot.oy + (dy * force * 0.25);
-                }
+                if (!prefersReducedMotion) {
+                    const dx = mouse.x - dot.ox;
+                    const dy = mouse.y - dot.oy;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
 
-                dot.vx += (targetX - dot.x) * 0.08; 
-                dot.vy += (targetY - dot.y) * 0.08;
-                dot.vx *= 0.85; 
-                dot.vy *= 0.85;
-                dot.x += dot.vx;
-                dot.y += dot.vy;
+                    let targetX = dot.ox;
+                    let targetY = dot.oy;
+
+                    if (dist < interactionRadius) {
+                        force = (interactionRadius - dist) / interactionRadius;
+                        targetX = dot.ox + (dx * force * 0.25);
+                        targetY = dot.oy + (dy * force * 0.25);
+                    }
+
+                    dot.vx += (targetX - dot.x) * 0.08;
+                    dot.vy += (targetY - dot.y) * 0.08;
+                    dot.vx *= 0.85;
+                    dot.vy *= 0.85;
+                    dot.x += dot.vx;
+                    dot.y += dot.vy;
+                }
 
                 const opacity = 0.08 + (force * 0.4);
                 const size = 1.2 + (force * 1.5);
-                
+
                 ctx.fillStyle = `rgba(${baseColor}, ${opacity})`;
                 ctx.beginPath();
                 ctx.arc(dot.x, dot.y, size, 0, Math.PI * 2);
                 ctx.fill();
-            });
-            requestAnimationFrame(animateCanvas);
+            }
         }
 
+        function animateCanvas() {
+            if (document.hidden || prefersReducedMotion) {
+                rafId = null;
+                return;
+            }
+            drawCanvasFrame();
+            rafId = requestAnimationFrame(animateCanvas);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                if (rafId) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            } else if (!prefersReducedMotion && !rafId) {
+                animateCanvas();
+            }
+        });
+
         initCanvas();
-        animateCanvas();
+        if (prefersReducedMotion) {
+            drawCanvasFrame();
+        } else {
+            animateCanvas();
+        }
 
         // --- Refined Spatial Navigation Engine (TV/D-Pad) ---
         let focusFadeTimeout;
@@ -943,7 +1047,7 @@
         }
 
         function getFocusableElements() {
-            const selectors = 'button, [tabindex="0"], input, textarea';
+            const selectors = 'a[href], button, [tabindex="0"], input, textarea';
             let root = document;
             if (document.querySelector('#modal-consent.active')) root = document.querySelector('#modal-consent');
             else if (document.querySelector('#modal-custom.active')) root = document.querySelector('#modal-custom');
@@ -1109,7 +1213,82 @@
             }
         };
 
+        const ROUTE_PATHS = {
+            menu: '/',
+            bypass: '/bypass',
+            dare: '/do-or-drink',
+            never: '/never-have-i-ever',
+            rather: '/would-you-rather'
+        };
+
+        const PATH_TO_GAME = {
+            '/bypass': 'bypass',
+            '/do-or-drink': 'dare',
+            '/never-have-i-ever': 'never',
+            '/would-you-rather': 'rather'
+        };
+
+        const CLIENT_SEO = {
+            menu: {
+                title: 'VIBE — Party Games & Icebreaker Frequencies',
+                description: 'Select your frequency on VIBE. Play BYPASS, Do or Drink, Never Have I Ever, and Would You Rather in a sleek, zero-repeat party card hub.'
+            },
+            bypass: {
+                title: 'BYPASS — Deep & Chaotic Truths | VIBE',
+                description: 'Skip the small talk with BYPASS on VIBE. Draw 100 deep, revealing, and chaotic truth prompts with zero repeats until the deck finishes.'
+            },
+            dare: {
+                title: 'Do or Drink — Party Dares & Forfeits | VIBE',
+                description: 'Play Do or Drink on VIBE with brutal party dares, chaotic forfeits, and custom group rules. Powered by a zero-repeat Fisher-Yates deck.'
+            },
+            never: {
+                title: 'Never Have I Ever — Party Confession Game | VIBE',
+                description: 'Expose your past in Never Have I Ever on VIBE. Reveal wild stories and shared confessions from a curated, non-repeating party deck.'
+            },
+            rather: {
+                title: 'Would You Rather — Impossible Choices | VIBE',
+                description: 'Spark heated debates with Would You Rather on VIBE. Face impossible dilemmas and mind-bending choices designed for unforgettable nights.'
+            }
+        };
+
+        const syncRouteAndSEO = (gameKey, historyMode = 'push') => {
+            const key = gameKey || 'menu';
+            const path = ROUTE_PATHS[key] || '/';
+            const seo = CLIENT_SEO[key] || CLIENT_SEO.menu;
+
+            document.title = seo.title;
+            const descMeta = document.querySelector('meta[name="description"]');
+            if (descMeta) descMeta.setAttribute('content', seo.description);
+
+            const ogTitle = document.querySelector('meta[property="og:title"]');
+            if (ogTitle) ogTitle.setAttribute('content', seo.title);
+            const ogDesc = document.querySelector('meta[property="og:description"]');
+            if (ogDesc) ogDesc.setAttribute('content', seo.description);
+            const twTitle = document.querySelector('meta[name="twitter:title"]');
+            if (twTitle) twTitle.setAttribute('content', seo.title);
+            const twDesc = document.querySelector('meta[name="twitter:description"]');
+            if (twDesc) twDesc.setAttribute('content', seo.description);
+
+            const canonicalEl = document.querySelector('link[rel="canonical"]');
+            if (canonicalEl) {
+                try {
+                    const base = new URL(canonicalEl.getAttribute('href')).origin;
+                    const newHref = `${base}${path}`;
+                    canonicalEl.setAttribute('href', newHref);
+                    const ogUrl = document.querySelector('meta[property="og:url"]');
+                    if (ogUrl) ogUrl.setAttribute('content', newHref);
+                } catch (e) {}
+            }
+
+            if (historyMode === 'push' && window.location.pathname !== path) {
+                window.history.pushState({ game: gameKey }, seo.title, path);
+            } else if (historyMode === 'replace' && window.location.pathname !== path) {
+                window.history.replaceState({ game: gameKey }, seo.title, path);
+            }
+        };
+
         const loadState = () => {
+            const urlGame = document.body.dataset.initialGame || PATH_TO_GAME[window.location.pathname.toLowerCase()] || null;
             try {
                 const saved = localStorage.getItem('vibe_game_state');
                 if (saved) {
@@ -1119,25 +1298,26 @@
                         customPrompts = state.customPrompts;
                         renderCustomPrompts();
                     }
+
+                    if (state.decks) decks = { ...decks, ...state.decks };
+                    if (state.indices) indices = { ...indices, ...state.indices };
                     
-                    if (state.activeGame && state.decks && state.indices) {
-                        activeGame = state.activeGame;
-                        decks = state.decks;
-                        indices = state.indices;
-                        
-                        // Check if exhausted
-                        if (indices[activeGame] >= decks[activeGame].length) {
-                            activeGame = null;
-                            saveState();
-                            return;
-                        }
-                        
-                        initGame(activeGame, true);
+                    const targetGame = urlGame || state.activeGame;
+                    if (targetGame && gameData[targetGame]) {
+                        const hasDeck = Array.isArray(decks[targetGame]) && decks[targetGame].length > 0 && indices[targetGame] < decks[targetGame].length;
+                        initGame(targetGame, hasDeck, 'replace');
+                        return;
                     }
                 }
             } catch (e) {
                 console.warn("Could not load state", e);
                 localStorage.removeItem('vibe_game_state');
+            }
+
+            if (urlGame && gameData[urlGame]) {
+                initGame(urlGame, false, 'replace');
+            } else {
+                syncRouteAndSEO(null, 'none');
             }
         };
 
@@ -1165,7 +1345,7 @@
         };
 
         // Game Logic
-        const initGame = (gameId, restore = false) => {
+        const initGame = (gameId, restore = false, historyMode = 'push') => {
             activeGame = gameId;
             setTheme(gameId);
             gameTitleDisplay.textContent = gameTitles[gameId];
@@ -1176,16 +1356,29 @@
                 safetyText.classList.remove('visible');
             }
 
-            if (!restore) {
+            const hasValidExistingDeck = restore && Array.isArray(decks[gameId]) && decks[gameId].length > 0 && indices[gameId] < decks[gameId].length;
+
+            if (!hasValidExistingDeck) {
                 decks[gameId] = generateDeck(gameId);
                 indices[gameId] = 0;
                 saveState();
-                
-                switchView(viewMenu, viewGame);
+            }
+
+            if (!restore) {
+                if (viewMenu.classList.contains('active') || viewMenu.style.display !== 'none') {
+                    switchView(viewMenu, viewGame);
+                } else if (viewEnd.classList.contains('active')) {
+                    switchView(viewEnd, viewGame);
+                } else {
+                    viewGame.style.display = 'flex';
+                    viewGame.classList.add('active');
+                }
             } else {
-                // Instant switch for restore
+                // Instant switch for restore / direct URL load
                 viewMenu.classList.remove('active');
                 viewMenu.style.display = 'none';
+                viewEnd.classList.remove('active');
+                viewEnd.style.display = 'none';
                 viewGame.style.display = 'flex';
                 void viewGame.offsetWidth; // Force reflow
                 viewGame.classList.add('active');
@@ -1194,17 +1387,19 @@
             btnHome.style.display = 'flex';
             updateQuestionUI();
             resetCardInstantly();
+            syncRouteAndSEO(gameId, historyMode);
         };
 
         const updateQuestionUI = () => {
             questionDisplay.textContent = decks[activeGame][indices[activeGame]];
         };
 
-        const goHome = () => {
+        const goHome = (historyMode = 'push') => {
             activeGame = null;
             setTheme('menu');
             btnHome.style.display = 'none';
             saveState(); // Clears active session but keeps customPrompts
+            syncRouteAndSEO(null, historyMode);
             
             if (viewGame.classList.contains('active')) switchView(viewGame, viewMenu);
             if (viewEnd.classList.contains('active')) switchView(viewEnd, viewMenu);
@@ -1297,13 +1492,32 @@
         }
 
         document.querySelectorAll('.game-card').forEach(card => {
-            card.addEventListener('click', () => initGame(card.dataset.game));
+            card.addEventListener('click', (e) => {
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                    e.preventDefault();
+                    initGame(card.dataset.game, false, 'push');
+                }
+            });
         });
 
-        btnHome.addEventListener('click', goHome);
-        btnLogo.addEventListener('click', goHome);
+        btnHome.addEventListener('click', () => goHome('push'));
+        btnLogo.addEventListener('click', (e) => {
+            if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                e.preventDefault();
+                goHome('push');
+            }
+        });
         btnRestart.addEventListener('click', restartGame);
-        btnEndHome.addEventListener('click', goHome);
+        btnEndHome.addEventListener('click', () => goHome('push'));
+
+        window.addEventListener('popstate', () => {
+            const pathGame = PATH_TO_GAME[window.location.pathname.toLowerCase()];
+            if (pathGame && gameData[pathGame]) {
+                initGame(pathGame, true, 'none');
+            } else {
+                goHome('none');
+            }
+        });
 
         // Custom Prompt Logic
         const renderCustomPrompts = () => {
