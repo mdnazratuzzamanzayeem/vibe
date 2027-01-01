@@ -64,34 +64,30 @@ Every single mechanic, forfeit, and structural condition inside VIBE is **100% f
     *   Performing a quick physical forfeit (e.g., 5 push-ups).
     *   Doing an embarrassing task dictated entirely by the rest of the players.
 *   **Skipping/Veto Controls:** If a card doesn't fit the current room energy, any player can use a collective veto to swipe it away. The interface supports simple 3D flip card animations—click to reveal, swipe or click again to clear the deck slot cleanly.
-*   **The Custom Prompt Injector:** Want to create specific group internal jokes or localized rules? Click the **"+"** icon in the header controls to open the real-time custom deck injector. Add entries instantly, and they will be cleanly mixed directly into the active Fisher-Yates array rotation.
+*   **The Custom Prompt Injector:** Want to create specific group internal jokes or localized rules? Click the **"+"** icon in the header controls to open the real-time custom deck injector. A prompt added during a game joins that game's current deck; one added from the menu joins every game.
 
 ---
 
 ## 🛠️ Technology Stack & Local Storage Engine
 
 *   **Languages:** HTML5, CSS3 (Modern Flexbox/Grid architecture with CSS Variables), Native ES6+ Vanilla JavaScript.
-*   **Zero Dependencies:** No external React, Vue, Tailwind, or NPM packages required. Pure runtime engine execution directly inside standard rendering environments.
+*   **Zero Dependencies:** The browser code uses no frameworks or libraries. The server uses Express.
 *   **State Persistence Matrix:** Uses standard browser `localStorage` variables to back up active party positions. If the host machine suffers an accidental page reload or closing action, the state recovery engine instantly re-maps the current deck array index, preventing loss of game progress.
 *   **Animations:** Linear 145-degree glassmorphic layouts utilizing heavy `-webkit-backdrop-filter` rules for clean blur properties on high-end smartphone displays, along with custom CSS transforms for 3D card flips.
 
 ---
 
-## 🚀 Deployment Instructions
+## 🚀 Running and Deployment
 
-As a fully self-contained client-side single-page application (SPA), VIBE requires zero backend servers or build steps to compile.
+VIBE needs Node.js. A small Express server (`server.js`) serves the page and adds each game's title, description and share links.
 
-1.  **Fork or Clone the Repository:**
-    ```bash
-    git clone [https://github.com/YOUR_USERNAME/vibe.git](https://github.com/YOUR_USERNAME/vibe.git)
-    ```
-2.  **Launch Directly:**
-    *   Open `index.html` natively inside any mainstream web browser.
-    *   Alternatively, serve via simple Python tooling:
-        ```bash
-        python -m http.server 8080
-        ```
-3.  **GitHub Pages Compatibility:**
-    *   Go to **Settings -> Pages** inside your repository.
-    *   Set the Build and Deployment source branch to `main` (or root path).
-    *   Hit save, and your application link will be live in seconds under an absolute SSL ecosystem.
+```bash
+git clone https://github.com/mdnazratuzzamanzayeem/vibe.git
+cd vibe
+npm install
+npm start
+```
+
+Then open http://localhost:3000. Opening `index.html` directly, or hosting it as a static site, leaves out the page titles and game routes.
+
+The live site is https://vibe-io.ai.studio. If the address changes, set `SITE_URL` and update `server.js`, `robots.txt` and `sitemap.xml`.

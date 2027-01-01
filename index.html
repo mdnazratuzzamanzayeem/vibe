@@ -866,7 +866,7 @@
             </button>
             <h2 class="modal-title" id="modal-custom-title">Custom Prompts</h2>
             <div class="modal-body" style="margin-bottom: 0; display: flex; flex-direction: column; flex: 1; overflow: hidden;">
-                <p style="margin-bottom: 1.5rem;">Add your own rules, inside jokes, or chaotic dares to the deck.</p>
+                <p style="margin-bottom: 1.5rem;">Add your own rules, inside jokes, or chaotic dares. A prompt added during a game stays in that game; one added from the menu joins all games.</p>
                 <div class="custom-prompt-container">
                     <label for="custom-prompt-input" class="sr-only">Custom prompt text</label>
                     <textarea id="custom-prompt-input" placeholder="Add a custom rule or inside joke..."></textarea>
@@ -1086,6 +1086,13 @@
         window.addEventListener('keydown', (e) => {
             const navKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
             if (navKeys.includes(e.key)) {
+                // Let arrows move the text cursor; leave the box only from its start or end
+                const field = e.target;
+                if (field.tagName === 'TEXTAREA') {
+                    const atStart = field.selectionStart === 0 && field.selectionEnd === 0;
+                    const atEnd = field.selectionStart === field.value.length;
+                    if (!((e.key === 'ArrowUp' && atStart) || (e.key === 'ArrowDown' && atEnd))) return;
+                }
                 e.preventDefault();
                 triggerFocusUI();
                 const elements = getFocusableElements();
@@ -1093,11 +1100,12 @@
                 if (!elements.includes(current)) { elements[0]?.focus(); return; }
                 const next = getNextFocus(current, elements, e.key);
                 if (next) next.focus();
-            } else if (e.key === 'Enter') {
-                const active = document.activeElement;
-                if (active && active.tagName !== 'TEXTAREA') {
+            } else if ((e.key === 'Enter' || e.key === ' ') && document.activeElement?.id === 'play-card') {
+                // Buttons and links already respond to Enter; only the card needs help
+                e.preventDefault();
+                if (!e.repeat) {
                     triggerFocusUI();
-                    active.click();
+                    document.activeElement.click();
                 }
             }
         });
@@ -1295,7 +1303,8 @@
                     const state = JSON.parse(saved);
                     
                     if (state.customPrompts) {
-                        customPrompts = state.customPrompts;
+                        // Prompts saved by older versions are plain text and applied to every game
+                        customPrompts = state.customPrompts.map(p => typeof p === 'string' ? { text: p, game: 'all' } : p);
                         renderCustomPrompts();
                     }
 
@@ -1337,10 +1346,40 @@
             document.body.classList.add(`theme-${themeName}`);
         };
 
+        // A prompt belongs to one game, or to 'all' when added from the menu
+        const appliesTo = (prompt, gameId) => prompt.game === 'all' || prompt.game === gameId;
+
+        // Slip a new prompt into the unplayed part of each matching deck
+        const addToDecks = (prompt) => {
+            Object.keys(decks).forEach(gameId => {
+                const deck = decks[gameId];
+                if (!appliesTo(prompt, gameId) || indices[gameId] >= deck.length) return;
+                const first = indices[gameId] + 1;
+                deck.splice(first + Math.floor(Math.random() * (deck.length - first + 1)), 0, prompt.text);
+            });
+        };
+
+        const removeFromDecks = (prompt) => {
+            Object.keys(decks).forEach(gameId => {
+                if (!appliesTo(prompt, gameId)) return;
+                const position = decks[gameId].lastIndexOf(prompt.text);
+                if (position === -1) return;
+                decks[gameId].splice(position, 1);
+                if (position < indices[gameId]) {
+                    indices[gameId]--;
+                } else if (gameId === activeGame && position === indices[gameId] && viewGame.classList.contains('active')) {
+                    resetCardInstantly();
+                    if (indices[gameId] >= decks[gameId].length) switchView(viewGame, viewEnd);
+                    else updateQuestionUI();
+                }
+            });
+        };
+
         // Deck Generation Logic
         const generateDeck = (gameId) => {
             let baseArray = gameData[gameId];
-            let finalArray = [...baseArray, ...customPrompts];
+            const extras = customPrompts.filter(p => appliesTo(p, gameId)).map(p => p.text);
+            let finalArray = [...baseArray, ...extras];
             return shuffleArray(finalArray);
         };
 
@@ -1356,7 +1395,7 @@
                 safetyText.classList.remove('visible');
             }
 
-            const hasValidExistingDeck = restore && Array.isArray(decks[gameId]) && decks[gameId].length > 0 && indices[gameId] < decks[gameId].length;
+            const hasValidExistingDeck = Array.isArray(decks[gameId]) && decks[gameId].length > 0 && indices[gameId] < decks[gameId].length;
 
             if (!hasValidExistingDeck) {
                 decks[gameId] = generateDeck(gameId);
@@ -1528,7 +1567,7 @@
                 
                 const textSpan = document.createElement('span');
                 textSpan.className = 'custom-prompt-text';
-                textSpan.textContent = prompt;
+                textSpan.textContent = `${prompt.text} (${prompt.game === 'all' ? 'All games' : gameTitles[prompt.game]})`;
                 
                 const deleteBtn = document.createElement('button');
                 deleteBtn.className = 'btn-delete-prompt';
@@ -1536,6 +1575,7 @@
                 deleteBtn.setAttribute('aria-label', 'Delete prompt');
                 deleteBtn.onclick = () => {
                     customPrompts.splice(index, 1);
+                    removeFromDecks(prompt);
                     saveState();
                     renderCustomPrompts();
                 };
@@ -1549,7 +1589,9 @@
         btnAddPrompt.addEventListener('click', () => {
             const val = customPromptInput.value.trim();
             if (val) {
-                customPrompts.push(val);
+                const prompt = { text: val, game: activeGame || 'all' };
+                customPrompts.push(prompt);
+                addToDecks(prompt);
                 customPromptInput.value = '';
                 saveState();
                 renderCustomPrompts();
