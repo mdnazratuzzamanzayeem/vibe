@@ -2,7 +2,6 @@ import express from 'express';
 import fs from 'fs';
 import path from 'path';
 import zlib from 'zlib';
-import { execFileSync } from 'child_process';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -11,7 +10,7 @@ const __dirname = path.dirname(__filename);
 const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
-const BASE_URL = (process.env.APP_URL || 'https://vibe-naz.ai.studio').replace(/\/+$/, '');
+const BASE_URL = (process.env.SITE_URL || 'https://vibe-io.ai.studio').replace(/\/+$/, '');
 const LAST_MODIFIED = new Date().toISOString().split('T')[0];
 
 app.disable('x-powered-by');
@@ -408,30 +407,6 @@ Allow: /
 Sitemap: ${BASE_URL}/sitemap.xml
 `;
   sendCompressed(req, res, robots, 'text/plain; charset=utf-8', 200, 'public, max-age=3600');
-});
-
-// Downloadable archive of site code and assets (excluded from indexing)
-app.get('/vibe-site.zip', (req, res) => {
-  const zipPath = '/tmp/vibe-site.zip';
-  const files = [
-    'index.html', 'server.js', 'package.json', 'metadata.json', '.env.example',
-    'README.md', 'robots.txt', 'sitemap.xml', 'site.webmanifest', 'og-image.jpg',
-    'android-chrome-192x192.png', 'android-chrome-512x512.png', 'apple-touch-icon.png',
-    'favicon-16x16.png', 'favicon-32x32.png', 'favicon.ico'
-  ].filter((f) => fs.existsSync(path.join(__dirname, f)));
-
-  try {
-    if (fs.existsSync(zipPath)) fs.unlinkSync(zipPath);
-    execFileSync('python3', ['-m', 'zipfile', '-c', zipPath, ...files], { cwd: __dirname });
-    res.setHeader('Content-Type', 'application/zip');
-    res.setHeader('Content-Disposition', 'attachment; filename="vibe-site.zip"');
-    res.setHeader('Cache-Control', 'no-store');
-    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    return res.sendFile(zipPath);
-  } catch (err) {
-    console.error('Failed to build archive:', err);
-    return res.status(500).send('Unable to generate archive');
-  }
 });
 
 // XML Sitemap

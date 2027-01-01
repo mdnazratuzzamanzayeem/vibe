@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vibe-naz.ai.studio/sitemap.xml
+Sitemap: https://vibe-io.ai.studio/sitemap.xml
